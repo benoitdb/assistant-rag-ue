@@ -1,6 +1,6 @@
 pdfplumber==0.11.10
 pytest==9.2.0
 qdrant-client==1.19.0
-python-dotenv==1.2.3
+python-dotenv==1.2.4
 requests==2.34.2
 streamlit==1.61.1
