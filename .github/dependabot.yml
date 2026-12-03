@@ -1,0 +1,25 @@
+# Mises à jour hebdomadaires, chacune en PR soumise à la CI (#34).
+version: 2
+updates:
+  # Dépendances directes épinglées dans requirements*.txt. Les tests
+  # marqués `reseau` ne tournent pas en CI : une montée de qdrant-client ou
+  # de pdfplumber se vérifie aussi en local avant fusion.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+  # Image du Dockerfile (Hugging Face Spaces). Aucun job CI ne construit
+  # l'image : une CI verte n'y prouve rien.
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+    ignore:
+      # La version de Python de l'image reste celle de la CI (3.11) :
+      # seuls les correctifs passent (#34).
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
