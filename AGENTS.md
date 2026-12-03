@@ -115,6 +115,25 @@ chunking, hébergement.
 chunking, le retrieval ou la génération n'est pas prête à fusionner sans test
 qui couvre le changement.
 
+**Dépendances : tri hebdomadaire des PR Dependabot** (#43). Dependabot passe
+chaque semaine (pip, Docker, GitHub Actions ; #34). Une PR laissée sans suite
+est une mise à jour non appliquée. Lister avec
+`gh pr list --author app/dependabot`, puis :
+- **CI verte = fusion, une PR à la fois** : plusieurs touchent les mêmes
+  `requirements*.txt`. Attendre que Dependabot recale les suivantes et que leur
+  CI repasse.
+- **Version majeure** : lire les notes de version avant.
+- **Échec à l'installation** (conflit entre deux versions épinglées) : trouver
+  la PR qui lève la contrainte, la fusionner d'abord, puis commenter
+  `@dependabot rebase` sur l'autre (cas de pdfplumber 0.11.11, qui exige
+  Pillow 13, face à streamlit 1.61 : #43).
+- **Ce que la CI ne teste pas** : `qdrant-client`, `requests` (client Mistral)
+  et `streamlit` ne sont couverts que par les tests `reseau`. Avant de
+  fusionner leur montée, lancer `pytest -m reseau` en local (quota consommé).
+- **Docker** : aucune PR attendue tant que l'image suit l'étiquette
+  `python:3.11-slim` (limite consignée sur #34).
+- **Après les fusions** : `pip install -r requirements-dev.txt` dans le `venv`.
+
 **Périmètre** : le cadrage fait foi. Un écart entre l'implémentation et le
 cadrage est signalé (issue) et arbitré par l'utilisateur, jamais réglé en
 silence, ni en retouchant le code ni en retouchant le cadrage.
