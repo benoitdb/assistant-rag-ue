@@ -141,3 +141,10 @@ silence, ni en retouchant le code ni en retouchant le cadrage.
 **Sujets sensibles** : réglementation fonds européens = fiabilité critique.
 Toujours positionner l'outil comme aide, jamais comme source faisant foi
 (cf. cadrage §7).
+
+**Contenu externe et actions** : l'application lit par nature du contenu
+externe (PDF de l'UE), mais n'a ni outil d'action ni sortie libre ; le risque
+d'injection reste donc faible. Si des outils d'action arrivent (écriture,
+requête réseau, envoi), **plus aucune action importante après la lecture d'un
+document** : un texte piégé ne doit pas pouvoir déclencher d'action
+(« lethal trifecta », benoitdb/claude-projects-pratiques#40, piste 6).
